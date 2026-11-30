@@ -1,5 +1,5 @@
 # Build the x64 template with MSVC (matches the working 4.4.2 app's toolchain).
-$src = 'G:\godot\compiling\Godot 4.7.2 mono\godot-4.7.2-src'
+$src = 'G:\godot\compiling\Godot 4.7.2 mono\GodotApps'
 $vcvars = 'C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat'
 $bat = Join-Path $env:TEMP 'godot_msvc_build.bat'
 
@@ -56,4 +56,5 @@ foreach ($target in @('template_debug','template_release')) {
 Add-Content $bat 'exit /b 0'
 
 & cmd.exe /c $bat 2>&1
+
 

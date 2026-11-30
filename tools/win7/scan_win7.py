@@ -3,7 +3,7 @@ import os
 import re
 import sys
 
-ROOT = sys.argv[1] if len(sys.argv) > 1 else r"G:\godot\compiling\Godot 4.7.2 mono\godot-4.7.2-src"
+ROOT = sys.argv[1] if len(sys.argv) > 1 else r"G:\godot\compiling\Godot 4.7.2 mono\GodotApps"
 PATTERN = sys.argv[2]
 EXTS = {".cpp", ".h", ".c", ".cc", ".mm", ".py", ".rs", ".txt", ".toml", ".in", ".SConstruct", ".SConscript"}
 SKIP_DIRS = {".git", "bin", ".godot", "__pycache__", "obj"}
@@ -26,4 +26,5 @@ for dirpath, dirnames, filenames in os.walk(ROOT):
         except OSError:
             pass
 print(f"-- matches: {count} --")
+
 

@@ -1,7 +1,7 @@
 """Report first tag where each symbol appears in given files."""
 import subprocess
 
-REPO = r"G:\godot\compiling\Godot 4.7.2 mono\godot-4.7.2-src"
+REPO = r"G:\godot\compiling\Godot 4.7.2 mono\GodotApps"
 TAGS = ["4.4.1-stable", "4.5-stable", "4.6-stable", "4.7.2-stable"]
 FILES = [
     "SConstruct",
@@ -40,4 +40,5 @@ for sym in SYMBOLS:
                     break
     first = hits[0][0] if hits else "NONE"
     print(f"{sym}: first={first} | " + " ; ".join(f"{t}:{f}:{ln}" for t, f, ln, _ in hits))
+
 

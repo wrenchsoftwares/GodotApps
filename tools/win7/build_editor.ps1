@@ -3,7 +3,7 @@
 # Native tools write progress to stderr; don't let PowerShell turn that into exceptions.
 $ErrorActionPreference = 'Continue'
 
-$src = 'G:\godot\compiling\Godot 4.7.2 mono\godot-4.7.2-src'
+$src = 'G:\godot\compiling\Godot 4.7.2 mono\GodotApps'
 Set-Location $src
 
 # Common flags. 3D/physics/navigation *modules* are off; note that the
@@ -65,5 +65,6 @@ if ($LASTEXITCODE -ne 0) { throw "Assembly build failed with exit code $LASTEXIT
 
 Write-Host '=== Done ==='
 Get-ChildItem -Path 'bin' | Select-Object Name, Length, LastWriteTime
+
 
 

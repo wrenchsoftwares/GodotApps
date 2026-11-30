@@ -9,7 +9,7 @@ param(
 )
 
 $ErrorActionPreference = 'Continue'
-$src = 'G:\godot\compiling\Godot 4.7.2 mono\godot-4.7.2-src'
+$src = 'G:\godot\compiling\Godot 4.7.2 mono\GodotApps'
 Set-Location $src
 
 $arches = if ($Arch -eq 'all') { @('x86_64','x86_32') } else { @($Arch) }
@@ -73,5 +73,6 @@ foreach ($a in $arches) {
 
 Write-Host '=== Templates built ==='
 Get-ChildItem -Path 'bin' -Filter 'godot.windows.template*' | Select-Object Name, Length
+
 
 

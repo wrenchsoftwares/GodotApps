@@ -1,7 +1,7 @@
 # One-shot: export current example, patch Win7 imports, deploy to VM, run, capture log + screenshot.
 $ErrorActionPreference = 'Continue'
 $root = 'G:\godot\compiling\Godot 4.7.2 mono'
-$src = 'G:\godot\compiling\Godot 4.7.2 mono\godot-4.7.2-src'
+$src = 'G:\godot\compiling\Godot 4.7.2 mono\GodotApps'
 $proj = Join-Path $root 'example_2d'
 $dst = 'D:\vm shared\godot_win7_test\x64'
 
@@ -36,4 +36,5 @@ if (Test-Path $log) { Get-Content $log -Tail 50 }
 
 Write-Host '=== Screenshot ==='
 & (Join-Path $root 'vmtool.ps1') -Action screenshot -LocalPath 'D:\vm shared\vm_screenshot.png' 2>&1
+
 
