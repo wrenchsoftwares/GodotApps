@@ -66,3 +66,4 @@ if ($LASTEXITCODE -ne 0) { throw "Assembly build failed with exit code $LASTEXIT
 Write-Host '=== Done ==='
 Get-ChildItem -Path 'bin' | Select-Object Name, Length, LastWriteTime
 
+

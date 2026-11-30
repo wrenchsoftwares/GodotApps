@@ -56,8 +56,8 @@ $common = @(
     'module_mobile_vr_enabled=no',
     '-j11'
 )
-$mingw32Prefix = 'G:\godot\compiling\Godot 4.7.2 mono\mingw32\mingw32'
-$mingw64Prefix = 'G:\godot\compiling\Godot 4.7.2 mono\mingw64-msvcrt\mingw64'
+$mingw32Prefix = 'G:\godot\COMPIL~1\GODOT4~1.2MO\mingw32\mingw32'
+$mingw64Prefix = 'G:\godot\COMPIL~1\GODOT4~1.2MO\MINGW6~1\mingw64'
 
 foreach ($a in $arches) {
     foreach ($t in $targets) {
@@ -73,4 +73,5 @@ foreach ($a in $arches) {
 
 Write-Host '=== Templates built ==='
 Get-ChildItem -Path 'bin' -Filter 'godot.windows.template*' | Select-Object Name, Length
+
 
