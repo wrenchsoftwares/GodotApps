@@ -1,3 +1,51 @@
+# GodotApps
+
+A fork of **Godot 4.7.2-stable (Mono)** for building 2D applications that run on
+**Windows 7 SP1 and Windows 11** from a single standalone executable.
+
+[![Release](https://img.shields.io/badge/release-godot--4.7.2--win7--templates-blue)](https://github.com/wrenchsoftwares/GodotApps/releases/tag/godot-4.7.2-win7-templates)
+
+## Downloads
+
+- **Editor + export templates:** [Release `godot-4.7.2-win7-templates`](https://github.com/wrenchsoftwares/GodotApps/releases/tag/godot-4.7.2-win7-templates)
+  - `godotapps_editor_windows_x86_64.zip` — editor, console wrapper and `GodotSharp/` data
+  - `windows_debug_x86_64.exe` / `windows_release_x86_64.exe`
+  - `windows_debug_x86_32.exe` / `windows_release_x86_32.exe`
+
+## Quick start
+
+1. Unzip the editor and run `godot.windows.editor.x86_64.mono.exe`.
+2. Copy the export templates to
+   `%APPDATA%\Godot\export_templates\4.7.2.stable.mono.custom_build\`.
+3. In your project use:
+   ```
+   rendering/renderer/rendering_method = "gl_compatibility"
+   rendering/gl_compatibility/driver.windows = "opengl3"
+   ```
+4. Export a Windows preset. For C# projects, ship the generated
+   `data_<APPNAME>_<ARCH>` folder next to the exe.
+
+## What is changed from upstream 4.7.2
+
+- Win7 target (`WINVER` / `_WIN32_WINNT` = 0x0601), no UCRT dependency.
+- AccessKit, WinRT, D3D12 and Vulkan disabled.
+- Win8.1 DPI APIs shimmed; Win8+ pointer messages stubbed.
+- Native OpenGL WGL warm-up probe restored from 4.4.x, which fixes context
+  creation on VirtualBox SVGA3D / Mesa drivers on Windows 7.
+- 3D, navigation, physics, XR and unused modules disabled for smaller builds.
+- `gl_compatibility` renderer (OpenGL 3.3 / GLES3). GLES2 is **not** supported.
+
+Full details, build scripts, VM tooling and the audit trail are in
+[`GODOTAPPS.md`](GODOTAPPS.md) and [`tools/win7/`](tools/win7/).
+
+Verified: editor and exported app run with OpenGL 3.3 Compatibility and C# on
+both Windows 11 and Windows 7 SP1.
+
+---
+
+<details>
+<summary>Upstream Godot Engine README</summary>
+
 # Godot Engine
 
 <p align="center">
@@ -74,3 +122,6 @@ for more information.
 
 [![Code Triagers Badge](https://www.codetriage.com/godotengine/godot/badges/users.svg)](https://www.codetriage.com/godotengine/godot)
 [![Translate on Weblate](https://hosted.weblate.org/widgets/godot-engine/-/godot/svg-badge.svg)](https://hosted.weblate.org/engage/godot-engine/?utm_source=widget)
+
+</details>
+
