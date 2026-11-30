@@ -5,7 +5,6 @@ $bat = Join-Path $env:TEMP 'godot_msvc_build.bat'
 
 $flags = @(
     'platform=windows',
-    'target=template_release',
     'arch=x86_64',
     'module_mono_enabled=yes',
     'accesskit=no',
@@ -45,14 +44,16 @@ $flags = @(
     'module_mobile_vr_enabled=no'
 )
 
-$cmdLine = 'scons ' + ($flags -join ' ') + ' -j11'
 @(
     '@echo off',
     "call `"$vcvars`"",
-    "cd /d `"$src`"",
-    $cmdLine,
-    'exit /b %ERRORLEVEL%'
+    "cd /d `"$src`""
 ) | Set-Content $bat
+foreach ($target in @('template_debug','template_release')) {
+    Add-Content $bat ('scons ' + (($flags + @("target=$target")) -join ' ') + ' -j11')
+    Add-Content $bat 'if errorlevel 1 exit /b 1'
+}
+Add-Content $bat 'exit /b 0'
 
 & cmd.exe /c $bat 2>&1
 
