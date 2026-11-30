@@ -21,7 +21,7 @@ $common = @(
     'module_mono_enabled=yes',
     'accesskit=no',
     'winrt=no',
-    'angle=yes',             # ANGLE GLES3 -> D3D11 WARP (software)
+    'angle=no',              # native OpenGL + WGL warm-up probe (Win7 fix)
     'd3d12=no',
     'vulkan=no',
     'opengl3=yes',
@@ -56,8 +56,8 @@ $common = @(
     'module_mobile_vr_enabled=no',
     '-j11'
 )
-$mingw32Prefix = 'G:\godot\compiling\mingw32\mingw32'
-$mingw64Prefix = 'G:\godot\compiling\mingw64-msvcrt\mingw64'
+$mingw32Prefix = 'G:\godot\compiling\Godot 4.7.2 mono\mingw32\mingw32'
+$mingw64Prefix = 'G:\godot\compiling\Godot 4.7.2 mono\mingw64-msvcrt\mingw64'
 
 foreach ($a in $arches) {
     foreach ($t in $targets) {
